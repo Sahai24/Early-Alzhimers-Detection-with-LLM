@@ -1,0 +1,248 @@
+1
+00:00:00,450 --> 00:00:01,216
+Hello.
+
+2
+00:00:01,466 --> 00:00:06,238
+This project looks at early detection of Alzheimer's disease
+from blood biomarkers.
+
+3
+00:00:06,488 --> 00:00:12,432
+It combines a machine learning model, explanations for every
+prediction, and a working web application.
+
+4
+00:00:12,682 --> 00:00:19,149
+One thing up front: all of the data is synthetic, so this is a
+research prototype and not a diagnostic test.
+
+5
+00:00:20,317 --> 00:00:24,496
+Alzheimer's disease is often found late, after years of silent
+damage.
+
+6
+00:00:24,746 --> 00:00:29,518
+Brain scans and spinal fluid tests are accurate, but expensive
+or invasive.
+
+7
+00:00:29,768 --> 00:00:32,996
+Blood tests could offer a much simpler first screen.
+
+8
+00:00:33,246 --> 00:00:41,129
+Our task is to sort a record into one of three groups:
+cognitively normal, mild cognitive impairment, or Alzheimer's
+disease.
+
+9
+00:00:41,379 --> 00:00:45,965
+The middle group, MCI, is the one that matters most for early
+detection.
+
+10
+00:00:47,117 --> 00:00:52,945
+Real patient cohorts were not available, so we used two
+synthetic datasets of ten thousand records each.
+
+11
+00:00:53,195 --> 00:00:56,620
+The second one is deliberately harder, with overlapping stages.
+
+12
+00:00:56,870 --> 00:00:59,807
+The model sees thirty five blood markers only.
+
+13
+00:01:00,057 --> 00:01:05,920
+Age, genetics and memory test scores are excluded, so the answer
+cannot leak in through them.
+
+14
+00:01:07,083 --> 00:01:08,790
+The pipeline is straightforward.
+
+15
+00:01:09,040 --> 00:01:13,928
+We split the data, keeping the class balance, and run five fold
+cross validation.
+
+16
+00:01:14,178 --> 00:01:26,066
+We compare logistic regression, decision trees, random forests,
+support vector machines, gradient boosting, LightGBM and
+XGBoost, then two hybrid ensembles.
+
+17
+00:01:26,316 --> 00:01:29,265
+After that we test how far the results can be trusted.
+
+18
+00:01:30,417 --> 00:01:34,143
+Here are the cross validated scores, using macro F1.
+
+19
+00:01:34,393 --> 00:01:40,976
+On the first dataset, plain logistic regression does as well as
+tuned XGBoost, at about zero point nine nine.
+
+20
+00:01:41,226 --> 00:01:44,001
+That tells us the classes are very easy to separate.
+
+21
+00:01:44,251 --> 00:01:48,373
+On the harder dataset, XGBoost falls to zero point nine four.
+
+22
+00:01:49,550 --> 00:01:51,744
+Do hybrid ensembles add value?
+
+23
+00:01:51,994 --> 00:01:55,907
+The best one, soft voting, gains only about a third of one
+point.
+
+24
+00:01:56,157 --> 00:02:01,950
+After correcting the test for overlapping folds, none of the
+differences is statistically significant.
+
+25
+00:02:02,200 --> 00:02:04,685
+So the extra complexity is not justified.
+
+26
+00:02:05,850 --> 00:02:07,789
+This is the most important slide.
+
+27
+00:02:08,039 --> 00:02:15,191
+By changing only how separated the simulated classes are, the
+score moves from zero point seven three to zero point nine
+seven.
+
+28
+00:02:15,441 --> 00:02:19,109
+A high accuracy on synthetic data describes the simulator.
+
+29
+00:02:19,359 --> 00:02:22,889
+It does not tell us how the model would perform on real
+patients.
+
+30
+00:02:24,050 --> 00:02:33,512
+To keep the application practical, it uses just five markers:
+two forms of phosphorylated tau, total tau, VILIP 1 and GFAP.
+
+31
+00:02:33,762 --> 00:02:36,560
+On the first dataset this costs about two points.
+
+32
+00:02:36,810 --> 00:02:38,888
+On the harder one it costs twelve.
+
+33
+00:02:39,138 --> 00:02:42,157
+The panel would have to be chosen again using real data.
+
+34
+00:02:43,317 --> 00:02:45,174
+Now the application itself.
+
+35
+00:02:45,424 --> 00:02:48,501
+It is a FastAPI server with a browser front end.
+
+36
+00:02:48,751 --> 00:02:52,547
+On the left we enter a name, age and five blood values.
+
+37
+00:02:53,717 --> 00:03:01,855
+For this demonstration we load the mild cognitive impairment
+preset, which fills in typical values for that group, and then
+run the diagnostics.
+
+38
+00:03:03,017 --> 00:03:07,939
+The model predicts mild cognitive impairment and shows the
+probability of each class.
+
+39
+00:03:08,189 --> 00:03:14,644
+The near certainty here comes from how cleanly the first dataset
+is separated, and should not be read as clinical confidence.
+
+40
+00:03:15,817 --> 00:03:22,829
+For each marker, the chart shows the typical ranges of the three
+groups, with a line at this record's value, and its percentile.
+
+41
+00:03:23,983 --> 00:03:26,851
+Every prediction is explained with SHAP values.
+
+42
+00:03:27,101 --> 00:03:31,339
+Each bar shows how much a marker pushed the result towards the
+selected class.
+
+43
+00:03:31,589 --> 00:03:34,514
+Here p-tau 217 contributes the most.
+
+44
+00:03:35,683 --> 00:03:40,989
+Each prediction is stored in an SQLite database, where records
+can be reopened or deleted.
+
+45
+00:03:42,150 --> 00:03:50,811
+An optional page uses Google's Gemini model to turn a saved
+result into plain language, for a clinician or for a patient,
+and to answer follow up questions.
+
+46
+00:03:51,061 --> 00:03:55,589
+The patient's name is never sent, and the language model cannot
+change the prediction.
+
+47
+00:03:55,839 --> 00:04:00,425
+Generating the text needs an API key, so it is not shown in this
+recording.
+
+48
+00:04:01,583 --> 00:04:11,498
+To be clear about the limits: the data is synthetic, the
+probabilities are not calibrated, fairness has not been studied,
+and the server does not yet reject impossible values.
+
+49
+00:04:11,748 --> 00:04:14,593
+The next step is validation on real cohorts.
+
+50
+00:04:15,750 --> 00:04:16,888
+Three takeaways.
+
+51
+00:04:17,138 --> 00:04:18,728
+A simple model was enough.
+
+52
+00:04:18,978 --> 00:04:20,836
+Hybrid ensembles added little.
+
+53
+00:04:21,086 --> 00:04:25,277
+And on synthetic data, always ask where the accuracy comes from.
+
+54
+00:04:25,527 --> 00:04:26,874
+Thank you for watching.

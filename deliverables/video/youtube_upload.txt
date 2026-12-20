@@ -1,0 +1,29 @@
+TITLE
+Early Alzheimer's Detection from Blood Biomarkers | XGBoost, SHAP, FastAPI & LLM Project
+
+DESCRIPTION
+A student research prototype that classifies records as Cognitively Normal, Mild Cognitive Impairment or Alzheimer's disease from blood biomarkers, explains each prediction with SHAP and can add a plain-language explanation with an LLM.
+
+All data are synthetic. This is not a medical device and must not be used for diagnosis.
+
+Chapters
+0:00 Introduction
+0:19 The problem
+0:46 Data
+1:06 Method
+1:29 Results
+2:23 Five-marker panel
+2:42 Live application
+3:41 LLM explanation layer
+4:01 Limitations and next steps
+
+Built with: Python, XGBoost, scikit-learn, SHAP, FastAPI, SQLite, Google Gemini.
+By Avanish Sahai, MCA, Dayananda Sagar University.
+Narration uses a synthetic text-to-speech voice.
+
+TAGS
+alzheimer's detection, blood biomarkers, machine learning project, XGBoost, explainable AI, SHAP, FastAPI, LLM, MCA final year project
+
+SETTINGS
+Category: Education (or Science & Technology). Audience: not made for kids.
+Upload subtitles.srt as English subtitles and thumbnail.png as the thumbnail.

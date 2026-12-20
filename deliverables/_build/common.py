@@ -99,7 +99,7 @@ def make_figures():
         v = [RP[d][f"XGBoost | {p}"][0] for d in ("Dataset v1", "Dataset v2")]
         ax.bar(x + (i - .5) * w, v, w, color=c, label=p.replace("Top-5", "5"))
         for xx, a in zip(x + (i - .5) * w, v): ax.text(xx, a + .012, f"{a:.3f}", ha="center", fontsize=7)
-    ax.set_xticks(x, ["Cohort v1", "Cohort v2"]); ax.set_ylim(0, 1.18); ax.set_ylabel("CV macro-F1"); ax.legend(frameon=False, ncol=2, loc="upper center")
+    ax.set_xticks(x, ["Cohort v1", "Cohort v2"]); ax.set_ylim(0, 1.32); ax.set_ylabel("CV macro-F1"); ax.legend(frameon=False, ncol=2, loc="upper center")
     save(fig, "panel")
     design_figures()
 
@@ -125,7 +125,7 @@ def design_figures():
     arrow(ax, (1.9, 4.05), (3.8, 5.0), "values", dy=.2); arrow(ax, (6.4, 5.2), (7.2, 5.2))
     arrow(ax, (10.8, 5.2), (10.0, 5.2)); arrow(ax, (8.6, 4.45), (8.6, 2.95), "result", dy=0)
     arrow(ax, (10.0, 2.2), (10.75, 2.2), both=True); arrow(ax, (7.2, 2.2), (6.4, 2.2), "record")
-    arrow(ax, (3.6, 2.4), (1.6, 2.95), "explanation", dy=-.45); arrow(ax, (7.5, 1.7), (1.3, 2.95)); ax.text(4.4, .9, "stage, probabilities, history", fontsize=7)
+    arrow(ax, (3.6, 2.4), (1.6, 2.95), "explanation", dy=-.45); ax.plot([8.6, 8.6, 1.0], [1.5, .6, .6], color="#333", lw=.9); arrow(ax, (1.0, .6), (1.0, 2.95)); ax.text(4.8, .75, "stage, probabilities, history", ha="center", fontsize=7)
     save(fig, "dfd")
     fig, ax = canvas(6.0, 3.6, 12, 7.4)
     for x, t in [(1.2, "Clinician"), (10.8, "LLM service")]:
